@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartTools Converter</title>
+<style>
+body{font-family:Arial;background:#f4f5fb;margin:0;color:#222}
+header{background:#5946d8;color:white;padding:25px}
+main{padding:18px;max-width:600px;margin:auto}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.upload{background:white;padding:18px;border-radius:12px;margin-bottom:12px}
+button,select{width:100%;padding:14px;margin-top:12px;border-radius:8px;border:1px solid #ddd}
+button{background:#5946d8;color:white;font-weight:bold}
+img{max-width:100%;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<h2>⚡ SmartTools Converter</h2>
+<p>Free All-in-One File Converter</p>
+</header>
+<main>
+<h3>All File Tools</h3>
+<div class="tools">
+<div class="card">🖼️<br>Image Converter</div>
+<div class="card">📄<br>PDF Converter</div>
+<div class="card">📝<br>Word Converter</div>
+<div class="card">📊<br>Excel Converter</div>
+<div class="card">🎵<br>Audio Converter</div>
+<div class="card">🎬<br>Video Converter</div>
+</div>
+<div class="upload">
+<h3>Image Converter</h3>
+<input type="file" id="file" accept="image/*">
+<img id="preview">
+<select id="format">
+<option value="image/jpeg">JPG</option>
+<option value="image/png">PNG</option>
+<option value="image/webp">WEBP</option>
+</select>
+<button onclick="convert()">Convert & Download</button>
+<p id="msg"></p>
+</div>
+</main>
+<script>
+let selected;
+document.getElementById('file').onchange=function(){
+selected=this.files[0];
+if(selected){
+document.getElementById('preview').src=URL.createObjectURL(selected);
+document.getElementById('msg').innerText="Image selected!";
+}
+};
+function convert(){
+if(!selected){alert("Please select an image");return;}
+let img=new Image();
+img.onload=function(){
+let c=document.createElement('canvas');
+c.width=img.width;c.height=img.height;
+c.getContext('2d').drawImage(img,0,0);
+let type=document.getElementById('format').value;
+c.toBlob(function(blob){
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download="converted-image."+(type==="image/jpeg"?"jpg":type.split('/')[1]);
+a.click();
+document.getElementById('msg').innerText="Conversion completed!";
+},type);
+};
+img.src=URL.createObjectURL(selected);
+}
+</script>
+</body>
+</html>
